@@ -100,6 +100,14 @@ img { display: block; max-width: 100%; }
 .project-card h3 { margin: 30px 0 0; font-size: 1.25rem; line-height: 1.15; }
 .project-card p { margin: 18px 0 0; color: var(--muted); font-size: .92rem; }
 .project-date { color: var(--accent-dark); font-size: .8rem; font-weight: 800; }
+.case-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+.case-card, .reference-card { padding: 26px; background: var(--white); border: 1px solid var(--line); }
+.case-card-heading h3, .reference-card h3 { margin: 0 0 10px; font-size: 1.35rem; line-height: 1.15; }
+.case-card-heading p, .reference-card p { margin: 0; color: var(--muted); font-size: .92rem; }
+.case-gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 24px; }
+.case-gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--paper); }
+.reference-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-bottom: 30px; }
+.reference-button { margin-top: 30px; }
 .contact-section { color: #fff; background: var(--ink); }
 .contact-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 60px; }
 .contact-title { max-width: 650px; margin: 0; font-size: clamp(2.4rem, 5vw, 4.7rem); line-height: .98; letter-spacing: -.05em; }
@@ -163,7 +171,7 @@ img { display: block; max-width: 100%; }
     .section { padding: 70px 0; }
     .section-heading { display: block; margin-bottom: 28px; }
     .section-heading h2 { margin-bottom: 18px; }
-    .service-grid, .project-grid, .split, .contact-grid, .footer-grid { grid-template-columns: 1fr; }
+    .service-grid, .project-grid, .case-grid, .reference-grid, .split, .contact-grid, .footer-grid { grid-template-columns: 1fr; }
     .project-gallery { grid-template-columns: repeat(2, 1fr); }
     .partner-grid { grid-template-columns: repeat(2, 1fr); }
     .service-card { min-height: 210px; }
