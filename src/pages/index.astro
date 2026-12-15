@@ -14,6 +14,17 @@ const projects = [
     { year: '2019', title: 'Евроцемент Групп — ремонт вращающейся печи' },
     { year: '2018', title: 'ПАО «СИНТЗ» — футеровка газовой печи' },
 ];
+const productionPoints = [
+    'Выполняем ремонт футеровок тепловых агрегатов собственными силами. В компании работает штат огнеупорщиков, а также имеется необходимое оборудование и инструмент.',
+    'Оказываем услуги по подбору огнеупорных материалов, разработке инженерно-конструкторской документации и проектированию промышленных печей.',
+    'Выполняем сервисное обслуживание предприятий, включая ремонт тепловых агрегатов.',
+    'Конструируем, изготавливаем и монтируем промышленные печи.',
+    'Разрабатываем документацию и выполняем перевод печей на керамоволокнистую футеровку.',
+    'На собственной производственной площадке в г. Екатеринбурге изготавливаем теплоизоляционные модули и блоки на основе огнеупорного стекловолокна.',
+    'На собственной производственной площадке в г. Екатеринбурге изготавливаем изделия из огнеупорных бетонов: подвесы электронагревателей, горелочные камни, блоки, фасонные изделия и другую продукцию.',
+    'Осуществляем поставку и инженерное сопровождение неформованных огнеупорных материалов ЗАО «НПКФ „МаВР“», г. Жуковский.',
+];
+const partnerLogos = Array.from({ length: 20 }, (_, index) => `${import.meta.env.BASE_URL}assets/partners/partner-${String(index + 1).padStart(2, '0')}.png`);
 const description = 'ООО «РПК» — Русская Печная Компания: проектирование и ремонт футеровок, промышленных печей, АСУТП и производство огнеупорных материалов в Екатеринбурге и по УрФО.';
 ---
 
@@ -54,6 +65,23 @@ const description = 'ООО «РПК» — Русская Печная Комп�
         </div>
     </section>
 
+    <section class="section" id="production">
+        <div class="container">
+            <div class="section-heading">
+                <div><p class="kicker">Наши возможности</p><h2>Мы производим</h2></div>
+                <p>Проектируем, производим, монтируем и обслуживаем решения для тепловых агрегатов.</p>
+            </div>
+            <ol class="production-list">
+                {productionPoints.map((point) => <li>{point}</li>)}
+            </ol>
+            <div class="button-row production-links">
+                <a class="button" href={`${import.meta.env.BASE_URL}lining/`}>Футеровочные работы</a>
+                <a class="button button-ghost" href={`${import.meta.env.BASE_URL}refractories/`}>Огнеупорные материалы</a>
+                <a class="button button-ghost" href={`${import.meta.env.BASE_URL}materials/#heaters`}>Нагревательные элементы</a>
+            </div>
+        </div>
+    </section>
+
     <section class="section">
         <div class="container split">
             <div class="split-media" role="img" aria-label="Промышленное производство и тепловые агрегаты"></div>
@@ -84,6 +112,19 @@ const description = 'ООО «РПК» — Русская Печная Комп�
                     </article>
                 ))}
             </div>
+        </div>
+    </section>
+
+    <section class="section section-light" id="partners">
+        <div class="container">
+            <div class="section-heading">
+                <div><p class="kicker">Опыт и доверие</p><h2>Мы сотрудничаем</h2></div>
+                <p>Работаем с предприятиями промышленного сектора и сопровождаем проекты на всех этапах.</p>
+            </div>
+            <div class="partner-grid">
+                {partnerLogos.map((src, index) => <img src={src} alt={`Логотип партнёра ${index + 1}`} loading="lazy" />)}
+            </div>
+            <a class="text-link" href={`${import.meta.env.BASE_URL}projects/`}>Смотреть проекты</a>
         </div>
     </section>
 
