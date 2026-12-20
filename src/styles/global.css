@@ -71,6 +71,7 @@ img { display: block; max-width: 100%; }
 .lining-gallery { grid-template-columns: repeat(4, 1fr); }
 .refractory-gallery { grid-template-columns: repeat(3, 1fr); }
 .heater-gallery { grid-template-columns: repeat(3, 1fr); }
+.furnace-gallery { grid-template-columns: repeat(4, 1fr); }
 .production-equipment { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
 .production-equipment figure { margin: 0; padding: 0; background: var(--white); border: 1px solid var(--line); }
 .production-equipment img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
@@ -180,7 +181,7 @@ img { display: block; max-width: 100%; }
     .section-heading { display: block; margin-bottom: 28px; }
     .section-heading h2 { margin-bottom: 18px; }
     .service-grid, .project-grid, .case-grid, .reference-grid, .production-equipment, .split, .contact-grid, .footer-grid { grid-template-columns: 1fr; }
-    .project-gallery, .refractory-gallery, .heater-gallery { grid-template-columns: repeat(2, 1fr); }
+    .project-gallery, .refractory-gallery, .heater-gallery, .furnace-gallery { grid-template-columns: repeat(2, 1fr); }
     .partner-grid { grid-template-columns: repeat(2, 1fr); }
     .service-card { min-height: 210px; }
     .page-hero { padding: 68px 0; }
