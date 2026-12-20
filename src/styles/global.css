@@ -68,6 +68,7 @@ img { display: block; max-width: 100%; }
 .button-ghost:hover { color: #fff; background: var(--accent); }
 .project-gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 .project-gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--paper); }
+.project-gallery img, .case-gallery img, .production-equipment img { cursor: zoom-in; }
 .lining-gallery { grid-template-columns: repeat(4, 1fr); }
 .refractory-gallery { grid-template-columns: repeat(3, 1fr); }
 .heater-gallery { grid-template-columns: repeat(3, 1fr); }
@@ -77,6 +78,15 @@ img { display: block; max-width: 100%; }
 .production-equipment img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
 .production-equipment figcaption { padding: 14px 18px; color: var(--muted); font-weight: 700; }
 .equipment-note { max-width: 760px; margin: 28px 0 0; color: var(--muted); }
+.lightbox[hidden] { display: none; }
+.lightbox { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 48px 80px; background: rgba(8, 15, 21, .94); }
+.lightbox-image { max-width: min(1200px, 100%); max-height: calc(100vh - 96px); width: auto; height: auto; object-fit: contain; box-shadow: 0 20px 70px rgba(0, 0, 0, .35); }
+.lightbox-control { position: absolute; z-index: 1; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; color: #fff; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.35); border-radius: 50%; font: inherit; font-size: 2rem; line-height: 1; cursor: pointer; transition: background .2s ease; }
+.lightbox-control:hover { background: var(--accent); border-color: var(--accent); }
+.lightbox-close { top: 24px; right: 24px; font-size: 2rem; }
+.lightbox-prev { left: 24px; top: 50%; transform: translateY(-50%); }
+.lightbox-next { right: 24px; top: 50%; transform: translateY(-50%); }
+body.lightbox-open { overflow: hidden; }
 .partner-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
 .partner-grid img { width: 100%; aspect-ratio: 1.8 / 1; object-fit: contain; padding: 14px; background: #fff; border: 1px solid var(--line); }
 .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 28px; margin-bottom: 42px; }
@@ -195,4 +205,10 @@ img { display: block; max-width: 100%; }
     .requisites dl { display: block; }
     .requisites dt { padding-bottom: 4px; border-bottom: 0; }
     .requisites dd { padding-top: 0; }
+    .lightbox { padding: 56px 16px 24px; }
+    .lightbox-image { max-height: calc(100vh - 80px); }
+    .lightbox-control { width: 40px; height: 40px; }
+    .lightbox-close { top: 12px; right: 12px; }
+    .lightbox-prev { left: 10px; }
+    .lightbox-next { right: 10px; }
 }

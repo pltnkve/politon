@@ -48,5 +48,66 @@ const { title, description, robots = 'index, follow' } = Astro.props;
             <slot />
         </main>
         <Footer />
+        <div class="lightbox" data-lightbox hidden role="dialog" aria-modal="true" aria-label="Просмотр фотографии">
+            <button class="lightbox-control lightbox-close" type="button" data-lightbox-close aria-label="Закрыть просмотр">×</button>
+            <button class="lightbox-control lightbox-prev" type="button" data-lightbox-prev aria-label="Предыдущая фотография">‹</button>
+            <img class="lightbox-image" data-lightbox-image alt="" />
+            <button class="lightbox-control lightbox-next" type="button" data-lightbox-next aria-label="Следующая фотография">›</button>
+        </div>
     </body>
 </html>
+
+<script>
+    const lightbox = document.querySelector('[data-lightbox]');
+    const lightboxImage = document.querySelector('[data-lightbox-image]');
+    const gallerySelector = '.project-gallery img, .case-gallery img, .production-equipment img';
+    let lightboxItems = [];
+    let lightboxIndex = 0;
+
+    const renderLightboxImage = () => {
+        const source = lightboxItems[lightboxIndex];
+        if (!source || !(lightboxImage instanceof HTMLImageElement)) return;
+        lightboxImage.src = source.currentSrc || source.src;
+        lightboxImage.alt = source.alt;
+    };
+
+    const closeLightbox = () => {
+        if (!(lightbox instanceof HTMLElement)) return;
+        lightbox.hidden = true;
+        document.body.classList.remove('lightbox-open');
+    };
+
+    const openLightbox = (source) => {
+        if (!(lightbox instanceof HTMLElement)) return;
+        const gallery = source.closest('.project-gallery, .case-gallery, .production-equipment');
+        if (!gallery) return;
+        lightboxItems = Array.from(gallery.querySelectorAll('img'));
+        lightboxIndex = lightboxItems.indexOf(source);
+        renderLightboxImage();
+        lightbox.hidden = false;
+        document.body.classList.add('lightbox-open');
+    };
+
+    const moveLightbox = (step) => {
+        if (!lightboxItems.length) return;
+        lightboxIndex = (lightboxIndex + step + lightboxItems.length) % lightboxItems.length;
+        renderLightboxImage();
+    };
+
+    document.addEventListener('click', (event) => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        const image = target.closest(gallerySelector);
+        if (image instanceof HTMLImageElement) openLightbox(image);
+        if (target.closest('[data-lightbox-close]') || target === lightbox) closeLightbox();
+        if (target.closest('[data-lightbox-prev]')) moveLightbox(-1);
+        if (target.closest('[data-lightbox-next]')) moveLightbox(1);
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (!(lightbox instanceof HTMLElement) || lightbox.hidden) return;
+        if (event.key === 'Escape') closeLightbox();
+        if (event.key === 'ArrowLeft') moveLightbox(-1);
+        if (event.key === 'ArrowRight') moveLightbox(1);
+    });
+</script>
